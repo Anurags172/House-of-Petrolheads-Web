@@ -347,51 +347,13 @@ footer{background:var(--blk);border-top:1px solid var(--bdr);padding:56px 48px 2
     <button class="coll-tab active" onclick="showColl('garage',this)">🏍️ GARAGE — Biker Collection</button>
     <button class="coll-tab" onclick="showColl('trending',this)">🔥 TRENDING — Street Collection</button>
   </div>
-
-  <!-- GARAGE -->
   <div class="coll-panel active" id="coll-garage">
-    <div class="coll-desc"><span><strong>GARAGE Collection</strong> — Designed for riders. Built for the road. Every piece inspired by real builds.</span><span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--org)">4 Products</span></div>
-    <div class="shop-grid">
-      <div class="prod-card">
-        <div class="prod-img"><div class="prod-img-inner"><div class="prod-icon">👕</div><div class="prod-ph">Photo coming soon</div></div><div class="prod-flag flag-new">New</div></div>
-        <div class="prod-body"><div class="prod-cat">Apparel · Unisex</div><div class="prod-name">Cafeptor Tee</div><div class="prod-desc">Matte black. Orange Cafeptor graphic. 240gsm premium cotton. The original.</div><div class="prod-foot"><div class="prod-price">₹799</div><button class="prod-btn buy">Add to Cart</button></div></div>
-      </div>
-      <div class="prod-card">
-        <div class="prod-img"><div class="prod-img-inner"><div class="prod-icon">🧥</div><div class="prod-ph">Photo coming soon</div></div><div class="prod-flag flag-new">New</div></div>
-        <div class="prod-body"><div class="prod-cat">Apparel · Unisex</div><div class="prod-name">Garage Hoodie</div><div class="prod-desc">Heavyweight fleece. Built for late-night garage sessions and early-morning rides.</div><div class="prod-foot"><div class="prod-price">₹1,499</div><button class="prod-btn buy">Add to Cart</button></div></div>
-      </div>
-      <div class="prod-card">
-        <div class="prod-img"><div class="prod-img-inner"><div class="prod-icon">🏷️</div><div class="prod-ph">Photo coming soon</div></div><div class="prod-flag flag-new">New</div></div>
-        <div class="prod-body"><div class="prod-cat">Accessories</div><div class="prod-name">Sticker Pack</div><div class="prod-desc">6 premium vinyl stickers. Helmet, tank, toolbox — stick your identity everywhere.</div><div class="prod-foot"><div class="prod-price">₹299</div><button class="prod-btn buy">Add to Cart</button></div></div>
-      </div>
-      <div class="prod-card">
-        <div class="prod-img"><div class="prod-img-inner"><div class="prod-icon">🔩</div><div class="prod-ph">Photo coming soon</div></div><div class="prod-flag flag-soon">Coming Soon</div></div>
-        <div class="prod-body"><div class="prod-cat">Apparel</div><div class="prod-name">Petrolhead Jacket</div><div class="prod-desc">HOP branded riding jacket. CE rated. Because safety doesn't have to look boring.</div><div class="prod-foot"><div class="prod-price soon">Coming Soon</div><button class="prod-btn notify">Notify Me</button></div></div>
-      </div>
-    </div>
+    <div class="coll-desc"><span id="garage-desc-text"></span><span id="garage-count" style="font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--org)"></span></div>
+    <div class="shop-grid" id="garage-grid"></div>
   </div>
-
-  <!-- TRENDING -->
   <div class="coll-panel" id="coll-trending">
-    <div class="coll-desc"><span><strong>TRENDING Collection</strong> — Gen Z street style. Korean fits. HOP logo. Wear it anywhere.</span><span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--org)">6 Products</span></div>
-    <div class="shop-grid">
-      <div class="prod-card">
-        <div class="prod-img"><div class="prod-img-inner"><div class="prod-icon">👕</div><div class="prod-ph">Photo coming soon</div></div><div class="prod-flag flag-hot">Trending</div></div>
-        <div class="prod-body"><div class="prod-cat">Oversized · Unisex</div><div class="prod-name">HOP Oversized Tee</div><div class="prod-desc">Dropped shoulders, boxy fit. Subtle HOP tag. Clean enough for anywhere.</div><div class="prod-foot"><div class="prod-price">₹699</div><button class="prod-btn buy">Add to Cart</button></div></div>
-      </div>
-      <div class="prod-card">
-        <div class="prod-img"><div class="prod-img-inner"><div class="prod-icon">👖</div><div class="prod-ph">Photo coming soon</div></div><div class="prod-flag flag-new">New</div></div>
-        <div class="prod-body"><div class="prod-cat">Bottom · Unisex</div><div class="prod-name">Wide Leg Cargo</div><div class="prod-desc">Korean-cut cargo pants. 6 pockets. HOP patch on the side. Street-ready.</div><div class="prod-foot"><div class="prod-price">₹1,299</div><button class="prod-btn buy">Add to Cart</button></div></div>
-      </div>
-      <div class="prod-card">
-        <div class="prod-img"><div class="prod-img-inner"><div class="prod-icon">👔</div><div class="prod-ph">Photo coming soon</div></div><div class="prod-flag flag-soon">Coming Soon</div></div>
-        <div class="prod-body"><div class="prod-cat">Top · Unisex</div><div class="prod-name">HOP Street Shirt</div><div class="prod-desc">Relaxed fit. Minimal HOP logo on chest. Looks as good open over a tee as buttoned up.</div><div class="prod-foot"><div class="prod-price soon">Coming Soon</div><button class="prod-btn notify">Notify Me</button></div></div>
-      </div>
-      <div class="prod-card">
-        <div class="prod-img"><div class="prod-img-inner"><div class="prod-icon">🩱</div><div class="prod-ph">Photo coming soon</div></div><div class="prod-flag flag-soon">Coming Soon</div></div>
-        <div class="prod-body"><div class="prod-cat">Bottom · Unisex</div><div class="prod-name">HOP Korean Pants</div><div class="prod-desc">Tapered, pleated trousers. Slim at the ankle. Your logo, your cut, your brand.</div><div class="prod-foot"><div class="prod-price soon">Coming Soon</div><button class="prod-btn notify">Notify Me</button></div></div>
-      </div>
-    </div>
+    <div class="coll-desc"><span id="trending-desc-text"></span><span id="trending-count" style="font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--org)"></span></div>
+    <div class="shop-grid" id="trending-grid"></div>
   </div>
 </section>
 
@@ -536,44 +498,7 @@ footer{background:var(--blk);border-top:1px solid var(--bdr);padding:56px 48px 2
   <div class="eyebrow fu">Community & Blog</div>
   <h2 class="sec-h fu">FORUM & <em>STORIES</em></h2>
   <p class="sec-sub fu">Real stories from the road. Mod breakdowns. Buying guides. No sponsored opinions.</p>
-  <div class="blog-grid fu">
-    <div class="blog-card">
-      <div class="blog-tag">Buying Guide</div>
-      <div class="blog-title">Things Nobody Tells You Before Buying a Harley Sportster</div>
-      <div class="blog-excerpt">The maintenance costs, the community, the feeling — everything I wish I knew before signing the papers.</div>
-      <div class="blog-meta"><span>May 2026</span><a href="#" class="blog-read">Read →</a></div>
-    </div>
-    <div class="blog-card">
-      <div class="blog-tag">Build Diary</div>
-      <div class="blog-title">How I Built the Cafeptor — GT650 Café Racer on a Budget</div>
-      <div class="blog-excerpt">Clip-ons, tyres, exhaust, suspension — the complete story of turning a stock GT650 into something special.</div>
-      <div class="blog-meta"><span>Apr 2026</span><a href="#" class="blog-read">Read →</a></div>
-    </div>
-    <div class="blog-card">
-      <div class="blog-tag">Road Trip</div>
-      <div class="blog-title">Bangalore to Coorg on the Harley — A Friday Evening Start</div>
-      <div class="blog-excerpt">266km, ghats, coffee estates and zero traffic if you leave before 6pm. Here's the full route guide.</div>
-      <div class="blog-meta"><span>Mar 2026</span><a href="#" class="blog-read">Read →</a></div>
-    </div>
-    <div class="blog-card">
-      <div class="blog-tag">Comparison</div>
-      <div class="blog-title">GT650 vs Duke 390 — Which One Should You Actually Buy?</div>
-      <div class="blog-excerpt">Both owned, both ridden daily. An honest comparison from someone who's lived with both bikes.</div>
-      <div class="blog-meta"><span>Feb 2026</span><a href="#" class="blog-read">Read →</a></div>
-    </div>
-    <div class="blog-card">
-      <div class="blog-tag">Community</div>
-      <div class="blog-title">Join the HOP Forum — Share Builds, Find Riding Groups</div>
-      <div class="blog-excerpt">The community is growing. Post your build, find weekend rides, share parts — all in one place.</div>
-      <div class="blog-meta"><span>Coming Soon</span><a href="#" class="blog-read">Join →</a></div>
-    </div>
-    <div class="blog-card">
-      <div class="blog-tag">DIY</div>
-      <div class="blog-title">Thar Suspension Mods You Can Do Yourself — ₹15,000 Total</div>
-      <div class="blog-excerpt">Lift kit, skid plate, shock upgrade — everything we did with tools you can actually borrow from a garage.</div>
-      <div class="blog-meta"><span>Jan 2026</span><a href="#" class="blog-read">Read →</a></div>
-    </div>
-  </div>
+  <div class="blog-grid fu" id="blog-grid"></div>
 </section>
 
 <!-- ROAD TRIPS -->
@@ -617,6 +542,243 @@ footer{background:var(--blk);border-top:1px solid var(--bdr);padding:56px 48px 2
 </footer>
 
 <script>
+/* ============================================================
+   ✏️  HOP CONTENT CONFIG — EDIT THIS SECTION ONLY
+   ============================================================
+
+   PRODUCTS
+   --------
+   Each product needs:
+     name        → product title
+     cat         → category label shown above name
+     desc        → short description
+     price       → e.g. "₹799" — use "Coming Soon" for unreleased
+     flag        → "New" | "Hot" | "Coming Soon" | "" (blank = no flag)
+     image       → URL to product photo, or "" for placeholder
+                   Upload photo to GitHub repo → use "./images/filename.jpg"
+                   Or paste any public image URL directly
+     buyLink     → URL for buy button (Razorpay, Instamojo, WhatsApp, etc.)
+                   Use "" for Coming Soon products
+     collection  → "garage" or "trending"
+
+   BLOGS
+   -----
+   Each post needs:
+     tag         → category label e.g. "Build Diary"
+     title       → post title
+     excerpt     → 1-2 line description
+     date        → e.g. "Jun 2026"
+     link        → URL to full post, or "#" if not published yet
+     linkLabel   → "Read →" | "Join →" | "Coming Soon →"
+
+   ============================================================ */
+
+const HOP_PRODUCTS = [
+
+  // ── GARAGE COLLECTION ────────────────────────────────────
+  {
+    collection: "garage",
+    name: "Cafeptor Tee",
+    cat: "Apparel · Unisex",
+    desc: "Matte black. Orange Cafeptor graphic. 240gsm premium cotton. The original.",
+    price: "₹799",
+    flag: "New",
+    image: "",                // ← paste image URL here when ready
+    buyLink: ""               // ← paste payment/WhatsApp link here
+  },
+  {
+    collection: "garage",
+    name: "Garage Hoodie",
+    cat: "Apparel · Unisex",
+    desc: "Heavyweight fleece. Built for late-night garage sessions and early-morning rides.",
+    price: "₹1,499",
+    flag: "New",
+    image: "",
+    buyLink: ""
+  },
+  {
+    collection: "garage",
+    name: "Sticker Pack",
+    cat: "Accessories",
+    desc: "6 premium vinyl stickers. Helmet, tank, toolbox — stick your identity everywhere.",
+    price: "₹299",
+    flag: "New",
+    image: "",
+    buyLink: ""
+  },
+  {
+    collection: "garage",
+    name: "Petrolhead Jacket",
+    cat: "Apparel",
+    desc: "HOP branded riding jacket. CE rated. Because safety doesn't have to look boring.",
+    price: "Coming Soon",
+    flag: "Coming Soon",
+    image: "",
+    buyLink: ""
+  },
+
+  // ── TRENDING COLLECTION ───────────────────────────────────
+  {
+    collection: "trending",
+    name: "HOP Oversized Tee",
+    cat: "Oversized · Unisex",
+    desc: "Dropped shoulders, boxy fit. Subtle HOP tag. Clean enough for anywhere.",
+    price: "₹699",
+    flag: "Hot",
+    image: "",
+    buyLink: ""
+  },
+  {
+    collection: "trending",
+    name: "Wide Leg Cargo",
+    cat: "Bottom · Unisex",
+    desc: "Korean-cut cargo pants. 6 pockets. HOP patch on the side. Street-ready.",
+    price: "₹1,299",
+    flag: "New",
+    image: "",
+    buyLink: ""
+  },
+  {
+    collection: "trending",
+    name: "HOP Street Shirt",
+    cat: "Top · Unisex",
+    desc: "Relaxed fit. Minimal HOP logo on chest. Looks as good open over a tee as buttoned up.",
+    price: "Coming Soon",
+    flag: "Coming Soon",
+    image: "",
+    buyLink: ""
+  },
+  {
+    collection: "trending",
+    name: "HOP Korean Pants",
+    cat: "Bottom · Unisex",
+    desc: "Tapered, pleated trousers. Slim at the ankle. Your logo, your cut, your brand.",
+    price: "Coming Soon",
+    flag: "Coming Soon",
+    image: "",
+    buyLink: ""
+  }
+
+];
+
+const HOP_BLOGS = [
+  {
+    tag: "Buying Guide",
+    title: "Things Nobody Tells You Before Buying a Harley Sportster",
+    excerpt: "The maintenance costs, the community, the feeling — everything I wish I knew before signing the papers.",
+    date: "May 2026",
+    link: "#",                // ← paste blog post URL when published
+    linkLabel: "Read →"
+  },
+  {
+    tag: "Build Diary",
+    title: "How I Built the Cafeptor — GT650 Café Racer on a Budget",
+    excerpt: "Clip-ons, tyres, exhaust, suspension — the complete story of turning a stock GT650 into something special.",
+    date: "Apr 2026",
+    link: "#",
+    linkLabel: "Read →"
+  },
+  {
+    tag: "Road Trip",
+    title: "Bangalore to Coorg on the Harley — A Friday Evening Start",
+    excerpt: "266km, ghats, coffee estates and zero traffic if you leave before 6pm. Here's the full route guide.",
+    date: "Mar 2026",
+    link: "#",
+    linkLabel: "Read →"
+  },
+  {
+    tag: "Comparison",
+    title: "GT650 vs Duke 390 — Which One Should You Actually Buy?",
+    excerpt: "Both owned, both ridden daily. An honest comparison from someone who's lived with both bikes.",
+    date: "Feb 2026",
+    link: "#",
+    linkLabel: "Read →"
+  },
+  {
+    tag: "Community",
+    title: "Join the HOP Forum — Share Builds, Find Riding Groups",
+    excerpt: "The community is growing. Post your build, find weekend rides, share parts — all in one place.",
+    date: "Coming Soon",
+    link: "#",
+    linkLabel: "Join →"
+  },
+  {
+    tag: "DIY",
+    title: "Thar Suspension Mods You Can Do Yourself — ₹15,000 Total",
+    excerpt: "Lift kit, skid plate, shock upgrade — everything we did with tools you can actually borrow from a garage.",
+    date: "Jan 2026",
+    link: "#",
+    linkLabel: "Read →"
+  }
+];
+
+/* ============================================================
+   ⚙️  RENDER ENGINE — DO NOT EDIT BELOW THIS LINE
+   ============================================================ */
+
+function flagClass(f){
+  if(f==='New') return 'flag-new';
+  if(f==='Hot') return 'flag-hot';
+  if(f==='Coming Soon') return 'flag-soon';
+  return '';
+}
+
+function productCard(p){
+  const isSoon = p.price==='Coming Soon';
+  const imgHTML = p.image
+    ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+    : `<div class="prod-icon">👕</div><div class="prod-ph">Photo coming soon</div>`;
+  const flagHTML = p.flag ? `<div class="prod-flag ${flagClass(p.flag)}">${p.flag}</div>` : '';
+  const priceHTML = isSoon
+    ? `<div class="prod-price soon">Coming Soon</div>`
+    : `<div class="prod-price">${p.price}</div>`;
+  const btnHTML = isSoon
+    ? `<button class="prod-btn notify">Notify Me</button>`
+    : p.buyLink
+      ? `<a href="${p.buyLink}" target="_blank" class="prod-btn buy" style="text-decoration:none">Buy Now</a>`
+      : `<button class="prod-btn buy">Add to Cart</button>`;
+  return `
+    <div class="prod-card">
+      <div class="prod-img"><div class="prod-img-inner">${imgHTML}</div>${flagHTML}</div>
+      <div class="prod-body">
+        <div class="prod-cat">${p.cat}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-desc">${p.desc}</div>
+        <div class="prod-foot">${priceHTML}${btnHTML}</div>
+      </div>
+    </div>`;
+}
+
+function blogCard(b){
+  return `
+    <div class="blog-card">
+      <div class="blog-tag">${b.tag}</div>
+      <div class="blog-title">${b.title}</div>
+      <div class="blog-excerpt">${b.excerpt}</div>
+      <div class="blog-meta"><span>${b.date}</span><a href="${b.link}" class="blog-read">${b.linkLabel}</a></div>
+    </div>`;
+}
+
+function renderShop(){
+  ['garage','trending'].forEach(coll=>{
+    const items = HOP_PRODUCTS.filter(p=>p.collection===coll);
+    document.getElementById(coll+'-grid').innerHTML = items.map(productCard).join('');
+    document.getElementById(coll+'-desc-text').innerHTML =
+      `<strong>${coll==='garage'?'GARAGE Collection':'TRENDING Collection'}</strong> — ${
+        coll==='garage'
+          ? 'Designed for riders. Built for the road. Every piece inspired by real builds.'
+          : 'Gen Z street style. Korean fits. HOP logo. Wear it anywhere.'}`;
+    document.getElementById(coll+'-count').textContent = items.length+' Products';
+  });
+}
+
+function renderBlog(){
+  document.getElementById('blog-grid').innerHTML = HOP_BLOGS.map(blogCard).join('');
+}
+
+renderShop();
+renderBlog();
+
 // Cursor
 const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
 let mx=0,my=0,rx=0,ry=0;
