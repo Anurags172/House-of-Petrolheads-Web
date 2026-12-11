@@ -1,839 +1,106 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>House of Petrolheads</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--blk:#080808;--org:#FF5C00;--org2:#CC4900;--alum:#B8B8B8;--wht:#F2F0EB;--card:#111111;--bdr:#1E1E1E;--bdr2:#2A2A2A}
-*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
-body{background:var(--blk);color:var(--wht);font-family:'Barlow',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
-.cur{position:fixed;width:10px;height:10px;background:var(--org);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s;mix-blend-mode:difference}
-.cur-ring{position:fixed;width:32px;height:32px;border:1px solid var(--org);border-radius:50%;pointer-events:none;z-index:9998;transition:all .08s;opacity:.4}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;transition:all .3s}
-nav.scrolled{background:rgba(8,8,8,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--bdr)}
-.logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:var(--wht);text-decoration:none}
-.logo span{color:var(--org)}
-.nav-links{display:flex;gap:28px;list-style:none}
-.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--alum);text-decoration:none;transition:color .2s}
-.nav-links a:hover{color:var(--org)}
-.nav-actions{display:flex;gap:12px;align-items:center}
-.nav-btn{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:9px 20px;cursor:none;transition:all .2s;text-decoration:none;display:inline-block}
-.nav-btn.primary{background:var(--org);color:var(--blk);border:none}
-.nav-btn.primary:hover{background:var(--wht)}
-.ham{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none}
-.ham span{width:22px;height:1.5px;background:var(--wht);display:block;transition:all .3s}
-
-/* HERO */
-.hero{position:relative;height:100vh;display:flex;align-items:center;padding:0 48px;overflow:hidden}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,92,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,92,0,.025) 1px,transparent 1px);background-size:64px 64px}
-.hero-glow{position:absolute;right:-10%;top:10%;width:60%;height:80%;background:radial-gradient(ellipse,rgba(255,92,0,.07) 0%,transparent 65%);pointer-events:none}
-.hero-noise{position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero-fade{position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(transparent,var(--blk));pointer-events:none}
-.hero-content{position:relative;z-index:2;max-width:820px}
-.hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--org);margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--org)}
-.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,11vw,160px);line-height:.92;letter-spacing:2px;margin-bottom:22px}
-.hero-h1 em{color:var(--org);font-style:normal}
-.hero-h1 small{color:var(--alum);font-size:clamp(28px,3.5vw,52px);letter-spacing:8px;display:block;margin-top:4px}
-.hero-p{font-size:15px;color:var(--alum);line-height:1.8;max-width:440px;margin-bottom:36px}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:15px 32px;cursor:none;transition:all .2s;text-decoration:none;display:inline-block;border:none}
-.btn-org{background:var(--org);color:var(--blk)}
-.btn-org:hover{background:var(--wht);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--wht);border:1px solid var(--bdr2)}
-.btn-ghost:hover{border-color:var(--org);color:var(--org)}
-.hero-corner{position:absolute;bottom:48px;right:48px;z-index:2;display:flex;gap:36px}
-.hero-stat .n{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--org);line-height:1}
-.hero-stat .l{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--alum);margin-top:2px}
-.scroll-cue{position:absolute;bottom:48px;left:48px;z-index:2;display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--alum)}
-.scroll-line{width:36px;height:1px;background:var(--alum);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:.3;transform:scaleX(.4) translateX(-30%)}50%{opacity:1;transform:scaleX(1) translateX(0)}}
-
-/* TICKER */
-.ticker{background:var(--org);padding:11px 0;overflow:hidden}
-.ticker-inner{display:inline-flex;animation:tick 22s linear infinite;white-space:nowrap}
-.ticker-item{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blk);padding:0 32px}
-.ticker-sep{color:rgba(0,0,0,.25);padding-right:32px}
-@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-/* SECTIONS */
-.sec{padding:96px 48px}
-.sec-sm{padding:72px 48px}
-.eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--org);margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:'';width:18px;height:1px;background:var(--org)}
-.sec-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:1px;margin-bottom:12px}
-.sec-h em{color:var(--org);font-style:normal}
-.sec-sub{font-size:14px;color:var(--alum);line-height:1.8;max-width:480px;margin-bottom:52px}
-
-/* ABOUT */
-.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-.about-img{aspect-ratio:4/5;background:var(--card);border:1px solid var(--bdr);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
-.about-img svg{width:40px;height:40px;stroke:var(--bdr2)}
-.about-img p{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--bdr2)}
-.about-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(transparent,var(--blk))}
-.about-badge{position:absolute;bottom:20px;left:20px;z-index:2;background:var(--org);color:var(--blk);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 14px}
-.about-pts{margin-top:36px;display:flex;flex-direction:column;gap:0}
-.about-pt{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--bdr)}
-.about-pt:last-child{border-bottom:none}
-.pt-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--org);line-height:1;width:28px;flex-shrink:0}
-.pt-body h4{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
-.pt-body p{font-size:12px;color:var(--alum);line-height:1.6}
-
-/* SHOP — two collections */
-.shop-toggle{display:flex;gap:1px;background:var(--bdr);margin-bottom:1px}
-.coll-tab{flex:1;padding:18px 24px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;border:none;background:var(--card);color:var(--alum);cursor:none;transition:all .2s}
-.coll-tab.active{background:var(--org);color:var(--blk)}
-.coll-tab:hover:not(.active){color:var(--wht)}
-.coll-panel{display:none}
-.coll-panel.active{display:block}
-.coll-desc{padding:24px 32px;background:var(--card);border-bottom:1px solid var(--bdr);font-size:13px;color:var(--alum);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.coll-desc strong{color:var(--wht);font-weight:500}
-.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--bdr)}
-.prod-card{background:var(--blk);overflow:hidden;cursor:none;transition:background .25s}
-.prod-card:hover{background:var(--card)}
-.prod-card:hover .prod-img-inner{transform:scale(1.04)}
-.prod-img{aspect-ratio:3/4;overflow:hidden;background:var(--card);position:relative}
-.prod-img-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;transition:transform .5s ease}
-.prod-icon{font-size:52px;opacity:.12}
-.prod-ph{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--bdr2)}
-.prod-flag{position:absolute;top:14px;left:14px;font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 9px}
-.flag-new{background:var(--org);color:var(--blk)}
-.flag-soon{background:var(--bdr2);color:var(--alum)}
-.flag-hot{background:#DC2626;color:#fff}
-.prod-body{padding:20px}
-.prod-cat{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--alum);margin-bottom:4px}
-.prod-name{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;letter-spacing:.3px;margin-bottom:4px}
-.prod-desc{font-size:11px;color:var(--alum);line-height:1.6;margin-bottom:14px}
-.prod-foot{display:flex;align-items:center;justify-content:space-between}
-.prod-price{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--org)}
-.prod-price.soon{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--alum)}
-.prod-btn{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:9px 18px;border:none;cursor:none;transition:all .2s}
-.prod-btn.buy{background:var(--org);color:var(--blk)}
-.prod-btn.buy:hover{background:var(--wht)}
-.prod-btn.notify{background:transparent;color:var(--alum);border:1px solid var(--bdr2)}
-.prod-btn.notify:hover{border-color:var(--org);color:var(--org)}
-
-/* MARKETPLACE */
-.mkt-sec{background:var(--card);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr)}
-.mkt-inner{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--bdr)}
-.mkt-side{padding:48px;background:var(--card)}
-.mkt-side.dark{background:var(--blk)}
-.mkt-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--org);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.mkt-tag::before{content:'';width:14px;height:1px;background:var(--org)}
-.mkt-h{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;margin-bottom:14px}
-.mkt-h em{color:var(--org);font-style:normal}
-.mkt-p{font-size:13px;color:var(--alum);line-height:1.8;margin-bottom:24px}
-.mkt-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.pill{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border:1px solid var(--bdr2);color:var(--alum)}
-.pill.active{border-color:var(--org);color:var(--org)}
-.mkt-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr);margin-top:32px}
-.mkt-stat{background:var(--blk);padding:20px;text-align:center}
-.mkt-stat .n{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--org)}
-.mkt-stat .l{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--alum);margin-top:2px}
-.mkt-coming{background:var(--org);padding:10px 20px;display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blk);margin-bottom:20px}
-.notify-form{display:flex;gap:0;margin-top:20px}
-.notify-input{flex:1;background:var(--blk);border:1px solid var(--bdr2);border-right:none;padding:12px 16px;color:var(--wht);font-family:'Barlow',sans-serif;font-size:13px;outline:none}
-.notify-input::placeholder{color:var(--alum)}
-.notify-input:focus{border-color:var(--org)}
-.notify-submit{background:var(--org);color:var(--blk);border:none;padding:12px 20px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:none;transition:background .2s;white-space:nowrap}
-.notify-submit:hover{background:var(--wht)}
-
-/* MOD GUIDES */
-.guides-wrap{background:var(--card)}
-.bike-tabs{display:flex;gap:1px;background:var(--bdr)}
-.bike-tab{flex:1;padding:16px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;background:var(--card);color:var(--alum);cursor:none;transition:all .2s}
-.bike-tab.active{background:var(--org);color:var(--blk)}
-.bike-tab:hover:not(.active){color:var(--wht)}
-.bike-panel{display:none;background:var(--blk)}
-.bike-panel.active{display:block}
-.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--bdr)}
-.guide-card{background:var(--blk);padding:22px;cursor:none;transition:background .2s}
-.guide-card:hover{background:var(--card)}
-.guide-card:hover .g-arrow{transform:translateX(4px)}
-.g-cat{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--org);margin-bottom:6px}
-.g-name{font-size:14px;font-weight:500;margin-bottom:3px}
-.g-sub{font-size:11px;color:var(--alum);line-height:1.5;margin-bottom:14px}
-.g-foot{display:flex;align-items:center;justify-content:space-between}
-.g-price{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--org)}
-.g-arrow{color:var(--alum);transition:transform .2s;font-size:16px}
-
-/* VIDEOS */
-.vid-wrap{display:grid;grid-template-columns:3fr 2fr;gap:1px;background:var(--bdr)}
-.vid-main{background:var(--blk);aspect-ratio:16/9;position:relative}
-.vid-main iframe{width:100%;height:100%;border:none;display:block}
-.vid-list{background:var(--blk);display:flex;flex-direction:column}
-.vid-item{display:flex;gap:14px;padding:18px;border-bottom:1px solid var(--bdr);cursor:none;transition:background .2s;align-items:flex-start}
-.vid-item:hover{background:var(--card)}
-.vid-item:last-child{border-bottom:none}
-.vid-thumb{width:76px;height:48px;background:var(--card);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
-.vid-info .vid-title{font-size:12px;font-weight:500;line-height:1.4;margin-bottom:3px}
-.vid-info .vid-views{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:1px;color:var(--alum)}
-.vid-more{padding:18px;text-align:center;border-top:1px solid var(--bdr)}
-.vid-more a{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--org);text-decoration:none}
-.vid-more a:hover{color:var(--wht)}
-
-/* COMMUNITY / BLOG */
-.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--bdr)}
-.blog-card{background:var(--blk);padding:28px;cursor:none;transition:background .2s}
-.blog-card:hover{background:var(--card)}
-.blog-tag{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--org);margin-bottom:8px}
-.blog-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;line-height:1.2;margin-bottom:8px}
-.blog-excerpt{font-size:12px;color:var(--alum);line-height:1.7;margin-bottom:16px}
-.blog-meta{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--alum);display:flex;align-items:center;justify-content:space-between}
-.blog-read{color:var(--org);text-decoration:none;transition:gap .2s;display:flex;align-items:center;gap:6px}
-.blog-read:hover{gap:10px}
-
-/* TRIPS */
-.trips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--bdr)}
-.trip-card{background:var(--blk);padding:28px;cursor:none;transition:background .2s}
-.trip-card:hover{background:var(--card)}
-.trip-route{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--org);line-height:1;margin-bottom:3px}
-.trip-km{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--alum);margin-bottom:14px}
-.trip-desc{font-size:12px;color:var(--alum);line-height:1.7;margin-bottom:16px}
-.trip-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.chip{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;border:1px solid var(--bdr2);color:var(--alum)}
-.trip-link{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--org);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:gap .2s}
-.trip-link:hover{gap:10px}
-
-/* CTA BAND */
-.cta-band{background:var(--org);padding:72px 48px;text-align:center}
-.cta-band .eyebrow{justify-content:center;color:var(--blk)}
-.cta-band .eyebrow::before{background:var(--blk)}
-.cta-band .sec-h{color:var(--blk)}
-.cta-band .sec-sub{color:rgba(0,0,0,.6);margin:0 auto 36px}
-.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn-dark{background:var(--blk);color:var(--wht)}
-.btn-dark:hover{background:#1a1a1a;transform:translateY(-2px)}
-.btn-dark-ghost{background:transparent;color:var(--blk);border:1.5px solid var(--blk)}
-.btn-dark-ghost:hover{background:var(--blk);color:var(--org)}
-
-/* FOOTER */
-footer{background:var(--blk);border-top:1px solid var(--bdr);padding:56px 48px 28px}
-.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px}
-.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--wht);text-decoration:none;display:block;margin-bottom:12px}
-.foot-logo span{color:var(--org)}
-.foot-about{font-size:12px;color:var(--alum);line-height:1.8;max-width:240px}
-.foot-col h5{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--alum);margin-bottom:16px}
-.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-.foot-col ul li a{font-size:12px;color:var(--alum);text-decoration:none;transition:color .2s}
-.foot-col ul li a:hover{color:var(--org)}
-.foot-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--bdr)}
-.foot-copy{font-size:11px;color:var(--alum)}
-.foot-copy span{color:var(--org)}
-.foot-soc{display:flex;gap:18px}
-.foot-soc a{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--alum);text-decoration:none;transition:color .2s}
-.foot-soc a:hover{color:var(--org)}
-
-/* ANIM */
-.fu{opacity:0;transform:translateY(36px);transition:all .75s cubic-bezier(.16,1,.3,1)}
-.fu.vis{opacity:1;transform:none}
-.fi{opacity:0;transition:opacity .75s}
-.fi.vis{opacity:1}
-
-/* MOBILE */
-@media(max-width:900px){
-  nav{padding:14px 20px}
-  .nav-links,.nav-actions{display:none}
-  .ham{display:flex}
-  .hero,.sec,.sec-sm{padding-left:20px;padding-right:20px}
-  .about-wrap,.mkt-inner,.vid-wrap,.foot-top{grid-template-columns:1fr}
-  .hero-corner,.scroll-cue{display:none}
-  .bike-tabs{flex-wrap:wrap}
-  .bike-tab{min-width:50%;flex:none}
-  footer{padding:40px 20px 20px}
-  .foot-bottom{flex-direction:column;gap:12px;text-align:center}
-}
-</style>
-</head>
-<body>
-
-<div class="cur" id="cur"></div>
-<div class="cur-ring" id="cur-ring"></div>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="logo">HOUSE OF <span>PETROL</span>HEADS</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#shop">Shop</a></li>
-    <li><a href="#marketplace">Marketplace</a></li>
-    <li><a href="#guides">Mod Guides</a></li>
-    <li><a href="#community">Blog</a></li>
-    <li><a href="#videos">Videos</a></li>
-    <li><a href="#trips">Trips</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="#shop" class="nav-btn primary">Shop Now</a>
-  </div>
-  <button class="ham" id="ham"><span></span><span></span><span></span></button>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-grid"></div>
-  <div class="hero-noise"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-fade"></div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">Est. Bangalore · India</div>
-    <h1 class="hero-h1">HOUSE<br>OF <em>PETROL</em><small>HEADS</small></h1>
-    <p class="hero-p">Custom builds. Real roads. Honest reviews. From the Cafeptor to Himalayan passes — we live for the ride.</p>
-    <div class="hero-btns">
-      <a href="#shop" class="btn btn-org">Shop the Build</a>
-      <a href="#marketplace" class="btn btn-ghost">Spares Marketplace</a>
-    </div>
-  </div>
-  <div class="hero-corner">
-    <div class="hero-stat"><div class="n" data-count="30">0</div><div class="l">Videos</div></div>
-    <div class="hero-stat"><div class="n" data-count="6">0</div><div class="l">Builds</div></div>
-    <div class="hero-stat"><div class="n" data-count="12">0</div><div class="l">Road Trips</div></div>
-  </div>
-  <div class="scroll-cue"><div class="scroll-line"></div>Scroll</div>
-</section>
-
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ticker-inner">
-    <span class="ticker-item">GT650 Cafeptor</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">Harley Sportster</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">Duke 390</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">Mahindra Thar</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">Road Trips</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">DIY Mods</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">Bike Spares</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">House of Petrolheads</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">GT650 Cafeptor</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">Harley Sportster</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">Duke 390</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">Mahindra Thar</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">Road Trips</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">DIY Mods</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">Bike Spares</span><span class="ticker-sep">◆</span>
-    <span class="ticker-item">House of Petrolheads</span><span class="ticker-sep">◆</span>
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section class="sec" id="about">
-  <div class="about-wrap">
-    <div class="about-img fi">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12a4 4 0 1 0 8 0"/></svg>
-      <p>Your photo goes here</p>
-      <div class="about-badge">Cafeptor Builder</div>
-    </div>
-    <div class="about-right fu">
-      <div class="eyebrow">The story</div>
-      <h2 class="sec-h">BUILT BY A RIDER<br><em>FOR RIDERS</em></h2>
-      <p style="font-size:14px;color:var(--alum);line-height:1.85">Started as Rag's Lab, reborn as House of Petrolheads. Bangalore-based. Fuelled by coffee and exhaust fumes. From turning a GT650 into the Cafeptor to motoVlogging the Sportster through Bangalore traffic — every ride is documented, every mod is tested.</p>
-      <div class="about-pts">
-        <div class="about-pt"><div class="pt-num">01</div><div class="pt-body"><h4>Custom Builds</h4><p>GT650 Cafeptor, Harley mods, Duke builds — real garage work, no studio nonsense.</p></div></div>
-        <div class="about-pt"><div class="pt-num">02</div><div class="pt-body"><h4>Honest Reviews</h4><p>We buy it, ride it, and tell you the truth. No paid opinions, ever.</p></div></div>
-        <div class="about-pt"><div class="pt-num">03</div><div class="pt-body"><h4>Road Trips</h4><p>Bangalore to everywhere. Route guides, gear lists, real experiences.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SHOP -->
-<section class="sec" id="shop" style="padding-top:0">
-  <div class="eyebrow fu">Merch</div>
-  <h2 class="sec-h fu">SHOP THE <em>HOUSE</em></h2>
-  <p class="sec-sub fu">Two collections. One identity. Wear the culture — on the road or on the streets.</p>
-  <div class="shop-toggle fu">
-    <button class="coll-tab active" onclick="showColl('garage',this)">🏍️ GARAGE — Biker Collection</button>
-    <button class="coll-tab" onclick="showColl('trending',this)">🔥 TRENDING — Street Collection</button>
-  </div>
-  <div class="coll-panel active" id="coll-garage">
-    <div class="coll-desc"><span id="garage-desc-text"></span><span id="garage-count" style="font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--org)"></span></div>
-    <div class="shop-grid" id="garage-grid"></div>
-  </div>
-  <div class="coll-panel" id="coll-trending">
-    <div class="coll-desc"><span id="trending-desc-text"></span><span id="trending-count" style="font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--org)"></span></div>
-    <div class="shop-grid" id="trending-grid"></div>
-  </div>
-</section>
-
-<!-- MARKETPLACE -->
-<section class="sec mkt-sec" id="marketplace">
-  <div class="mkt-inner">
-    <div class="mkt-side">
-      <div class="mkt-tag">Coming Soon</div>
-      <h2 class="mkt-h">BIKE SPARES<br><em>MARKETPLACE</em></h2>
-      <p class="mkt-p">India's first verified bike spares marketplace. Buy genuine parts directly from trusted vendors — with part number verification before every shipment. No return policy. No fake parts. Just real deals between real riders.</p>
-      <div class="mkt-pills">
-        <span class="pill active">Royal Enfield</span>
-        <span class="pill">KTM / Duke</span>
-        <span class="pill">Harley Davidson</span>
-        <span class="pill">Mahindra Thar</span>
-        <span class="pill">Bajaj</span>
-        <span class="pill">Yamaha</span>
-        <span class="pill">Honda</span>
-      </div>
-      <p style="font-size:12px;color:var(--alum);line-height:1.8;margin-bottom:8px">Every part verified with OEM part number before shipping. Mechanic shops, small vendors, and dealers can list inventory. Buyers get genuine parts. Everyone wins.</p>
-      <div class="notify-form">
-        <input class="notify-input" type="email" placeholder="Get early access — enter email">
-        <button class="notify-submit">Notify Me</button>
-      </div>
-    </div>
-    <div class="mkt-side dark">
-      <div class="mkt-coming">Why This Exists</div>
-      <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:28px">
-        <div style="padding:16px;border:1px solid var(--bdr2)">
-          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--org);margin-bottom:4px">The Problem</div>
-          <div style="font-size:12px;color:var(--alum);line-height:1.7">Finding genuine spare parts in India = Facebook groups, OLX chaos, fake parts, no verification. Mechanic shops have inventory but no online presence.</div>
-        </div>
-        <div style="padding:16px;border:1px solid var(--bdr2)">
-          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--org);margin-bottom:4px">The Solution</div>
-          <div style="font-size:12px;color:var(--alum);line-height:1.7">Part number verified before shipping. No returns policy = vendors actually list. Trusted community of riders reviewing every seller.</div>
-        </div>
-        <div style="padding:16px;border:1px solid var(--bdr2)">
-          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--org);margin-bottom:4px">Want to List Parts?</div>
-          <div style="font-size:12px;color:var(--alum);line-height:1.7">Mechanic shops and vendors — register your interest. No listing fees for early partners.</div>
-        </div>
-      </div>
-      <div class="mkt-stats">
-        <div class="mkt-stat"><div class="n">0</div><div class="l">Parts Listed</div></div>
-        <div class="mkt-stat"><div class="n">0</div><div class="l">Vendors</div></div>
-        <div class="mkt-stat"><div class="n">6+</div><div class="l">Bike Brands</div></div>
-        <div class="mkt-stat"><div class="n">Soon</div><div class="l">Launch</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MOD GUIDES -->
-<section class="sec guides-wrap" id="guides" style="padding-bottom:0">
-  <div class="eyebrow fu">Mod Guides</div>
-  <h2 class="sec-h fu">SHOP BY <em>YOUR RIDE</em></h2>
-  <p class="sec-sub fu">Every mod tested. Every link hand-picked. Buy what actually works.</p>
-  <div class="bike-tabs fu">
-    <button class="bike-tab active" onclick="showBike('gt650',this)">GT650</button>
-    <button class="bike-tab" onclick="showBike('harley',this)">Harley</button>
-    <button class="bike-tab" onclick="showBike('duke',this)">Duke 390</button>
-    <button class="bike-tab" onclick="showBike('thar',this)">Thar</button>
-    <button class="bike-tab" onclick="showBike('pulsar',this)">Pulsar</button>
-  </div>
-
-  <div class="bike-panel active" id="bike-gt650">
-    <div class="guide-grid">
-      <div class="guide-card"><div class="g-cat">Exhaust</div><div class="g-name">Atom Barrel Exhaust</div><div class="g-sub">Best sound upgrade under ₹8K. Fits GT650 and INT650.</div><div class="g-foot"><div class="g-price">₹7,500</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-      <div class="guide-card"><div class="g-cat">Suspension</div><div class="g-name">YSS Rear Mono Shock</div><div class="g-sub">Transforms ride quality. Night and day difference.</div><div class="g-foot"><div class="g-price">₹6,000</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-      <div class="guide-card"><div class="g-cat">Handlebar</div><div class="g-name">Interceptor Clip-ons</div><div class="g-sub">The Cafeptor conversion. Aggressive riding position.</div><div class="g-foot"><div class="g-price">₹3,200</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-      <div class="guide-card"><div class="g-cat">Tyres</div><div class="g-name">Metzeler Roadtec 01</div><div class="g-sub">Best all-weather tyre for GT650. Night confidence.</div><div class="g-foot"><div class="g-price">₹9,500</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-      <div class="guide-card"><div class="g-cat">Lighting</div><div class="g-name">LED Turn Signals</div><div class="g-sub">Slim Rizoma-style. Cleaner look, brighter output.</div><div class="g-foot"><div class="g-price">₹1,800</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-      <div class="guide-card"><div class="g-cat">Guide PDF</div><div class="g-name">Cafeptor Build Guide</div><div class="g-sub">Full build doc — parts list, costs, step by step.</div><div class="g-foot"><div class="g-price">₹299</div><a href="#" class="g-arrow">→</a></div></div>
-    </div>
-  </div>
-
-  <div class="bike-panel" id="bike-harley">
-    <div class="guide-grid">
-      <div class="guide-card"><div class="g-cat">Exhaust</div><div class="g-name">Vance & Hines Short Shots</div><div class="g-sub">The classic Harley rumble upgrade. Massive difference.</div><div class="g-foot"><div class="g-price">₹35,000</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-      <div class="guide-card"><div class="g-cat">Seat</div><div class="g-name">Mustang Solo Seat</div><div class="g-sub">Long ride comfort. Worth every rupee.</div><div class="g-foot"><div class="g-price">₹22,000</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-      <div class="guide-card"><div class="g-cat">Guide PDF</div><div class="g-name">Sportster Owner's Guide</div><div class="g-sub">Things nobody tells you before buying a Harley.</div><div class="g-foot"><div class="g-price">₹399</div><a href="#" class="g-arrow">→</a></div></div>
-    </div>
-  </div>
-
-  <div class="bike-panel" id="bike-duke">
-    <div class="guide-grid">
-      <div class="guide-card"><div class="g-cat">Exhaust</div><div class="g-name">Akrapovic Slip-on</div><div class="g-sub">Best Duke 390 exhaust. Period.</div><div class="g-foot"><div class="g-price">₹18,000</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-      <div class="guide-card"><div class="g-cat">Protection</div><div class="g-name">Frame Sliders</div><div class="g-sub">First thing to buy. Saves your bike in a tip-over.</div><div class="g-foot"><div class="g-price">₹2,200</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-      <div class="guide-card"><div class="g-cat">Guide PDF</div><div class="g-name">Duke 390 DIY Guide</div><div class="g-sub">Troubleshoot, maintain and mod your Duke yourself.</div><div class="g-foot"><div class="g-price">₹199</div><a href="#" class="g-arrow">→</a></div></div>
-    </div>
-  </div>
-
-  <div class="bike-panel" id="bike-thar">
-    <div class="guide-grid">
-      <div class="guide-card"><div class="g-cat">Tyres</div><div class="g-name">BF Goodrich All-Terrain</div><div class="g-sub">Best all-terrain for stock Thar. Mud + highway balanced.</div><div class="g-foot"><div class="g-price">₹12,000</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-      <div class="guide-card"><div class="g-cat">Protection</div><div class="g-name">Skid Plate</div><div class="g-sub">Underbody protection for real off-road. Must-have.</div><div class="g-foot"><div class="g-price">₹8,500</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-    </div>
-  </div>
-
-  <div class="bike-panel" id="bike-pulsar">
-    <div class="guide-grid">
-      <div class="guide-card"><div class="g-cat">Exhaust</div><div class="g-name">PowerTrox Exhaust</div><div class="g-sub">Best budget exhaust for Pulsar 200/220.</div><div class="g-foot"><div class="g-price">₹3,500</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-      <div class="guide-card"><div class="g-cat">Tyres</div><div class="g-name">MRF Revz CA</div><div class="g-sub">Best all-round for RS200 and NS200.</div><div class="g-foot"><div class="g-price">₹4,200</div><a href="https://www.amazon.in" target="_blank" class="g-arrow">→</a></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- VIDEOS -->
-<section class="sec" id="videos">
-  <div class="eyebrow fu">YouTube</div>
-  <h2 class="sec-h fu">WATCH THE <em>BUILDS</em></h2>
-  <p class="sec-sub fu">Every build documented. Every road filmed. New video dropping soon — Harley Sportster through Bangalore traffic.</p>
-  <div class="vid-wrap fu">
-    <div class="vid-main">
-      <iframe src="https://www.youtube.com/embed/1YnflPGWqOI?rel=0&modestbranding=1" allowfullscreen allow="autoplay"></iframe>
-    </div>
-    <div class="vid-list">
-      <div class="vid-item">
-        <div class="vid-thumb">🏍️</div>
-        <div class="vid-info"><div class="vid-title">GT650 Suspension Upgrades — Complete Guide</div><div class="vid-views">6.2K views</div></div>
-      </div>
-      <div class="vid-item">
-        <div class="vid-thumb">🚙</div>
-        <div class="vid-info"><div class="vid-title">Thar Off-Road Beast Mode Build</div><div class="vid-views">6.2K views</div></div>
-      </div>
-      <div class="vid-item">
-        <div class="vid-thumb">🔧</div>
-        <div class="vid-info"><div class="vid-title">Duke 390 Step by Step Troubleshoot</div><div class="vid-views">5.0K views</div></div>
-      </div>
-      <div class="vid-item">
-        <div class="vid-thumb">🏍️</div>
-        <div class="vid-info"><div class="vid-title">GT650 Complete Mods Under ₹50,000</div><div class="vid-views">Latest</div></div>
-      </div>
-      <div class="vid-more">
-        <a href="https://www.youtube.com/channel/UCkSKPR9skzpHpuKrP7vxtRA" target="_blank">View All Videos on YouTube →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMMUNITY / BLOG -->
-<section class="sec" id="community">
-  <div class="eyebrow fu">Community & Blog</div>
-  <h2 class="sec-h fu">FORUM & <em>STORIES</em></h2>
-  <p class="sec-sub fu">Real stories from the road. Mod breakdowns. Buying guides. No sponsored opinions.</p>
-  <div class="blog-grid fu" id="blog-grid"></div>
-</section>
-
-<!-- ROAD TRIPS -->
-<section class="sec" id="trips" style="padding-top:0">
-  <div class="eyebrow fu">Road Trips</div>
-  <h2 class="sec-h fu">RIDE THE <em>ROUTES</em></h2>
-  <p class="sec-sub fu">Tested routes with gear guides. Every link is something we actually used.</p>
-  <div class="trips-grid fu">
-    <div class="trip-card"><div class="trip-route">Bangalore → Coorg</div><div class="trip-km">265 km · Weekend Ride</div><div class="trip-desc">Coffee estates, empty ghats, cool air. Best started Friday evening to beat weekend traffic.</div><div class="trip-chips"><span class="chip">Curves</span><span class="chip">Ghats</span><span class="chip">1 Night</span></div><a href="#" class="trip-link">Gear List + Route →</a></div>
-    <div class="trip-card"><div class="trip-route">Bangalore → Hampi</div><div class="trip-km">340 km · Weekend</div><div class="trip-desc">Ancient ruins, boulder fields, flat highways. Perfect for sport bikes and cruisers.</div><div class="trip-chips"><span class="chip">Flat Roads</span><span class="chip">History</span><span class="chip">2 Nights</span></div><a href="#" class="trip-link">Gear List + Route →</a></div>
-    <div class="trip-card"><div class="trip-route">Bangalore → Ooty</div><div class="trip-km">285 km · Day Ride</div><div class="trip-desc">36 hairpin bends. Non-negotiable if you own a motorcycle. Leave before 7am.</div><div class="trip-chips"><span class="chip">Hairpins</span><span class="chip">Hills</span><span class="chip">Day Trip</span></div><a href="#" class="trip-link">Gear List + Route →</a></div>
-  </div>
-</section>
-
-<!-- CTA BAND -->
-<section class="cta-band">
-  <div class="eyebrow">Ride with us</div>
-  <h2 class="sec-h">JOIN THE <em style="color:var(--blk)">HOUSE</em></h2>
-  <p class="sec-sub">Subscribe for build updates, mod guides, road trip drops and early merch access. No spam — just real content.</p>
-  <div class="cta-btns">
-    <a href="https://www.youtube.com/channel/UCkSKPR9skzpHpuKrP7vxtRA?sub_confirmation=1" target="_blank" class="btn btn-dark">Subscribe on YouTube</a>
-    <a href="https://www.instagram.com/houseofpetrolheads" target="_blank" class="btn btn-dark-ghost">Follow on Instagram</a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="foot-top">
-    <div>
-      <a href="#" class="foot-logo">HOUSE OF <span>PETROL</span>HEADS</a>
-      <p class="foot-about">Built in Bangalore. Fuelled by exhaust fumes and an obsession with everything on wheels. Est. 2023.</p>
-    </div>
-    <div class="foot-col"><h5>Shop</h5><ul><li><a href="#">GARAGE Collection</a></li><li><a href="#">TRENDING Collection</a></li><li><a href="#">Sticker Pack</a></li><li><a href="#">Mod Guide PDFs</a></li></ul></div>
-    <div class="foot-col"><h5>Explore</h5><ul><li><a href="#">Mod Guides</a></li><li><a href="#">Road Trips</a></li><li><a href="#">Blog & Forum</a></li><li><a href="#">Marketplace</a></li></ul></div>
-    <div class="foot-col"><h5>Connect</h5><ul><li><a href="https://www.youtube.com/channel/UCkSKPR9skzpHpuKrP7vxtRA" target="_blank">YouTube</a></li><li><a href="https://www.instagram.com/houseofpetrolheads" target="_blank">Instagram</a></li><li><a href="#">Contact</a></li><li><a href="#">About</a></li></ul></div>
-  </div>
-  <div class="foot-bottom">
-    <div class="foot-copy">© 2026 House of Petrolheads. Made with <span>◆</span> in Bangalore.</div>
-    <div class="foot-soc"><a href="https://www.youtube.com/channel/UCkSKPR9skzpHpuKrP7vxtRA" target="_blank">YouTube</a><a href="https://www.instagram.com/houseofpetrolheads" target="_blank">Instagram</a></div>
-  </div>
-</footer>
-
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>House of Petrolheads: Store</title>
+<meta name="description" content="Heavyweight riding-fit tees, hoodies and bottoms from Bangalore. Find your size, order, exchange and get support.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%23FF5C00'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>:root{--b:#080808;--o:#FF5C00;--a:#B8B8B8;--w:#F2F0EB;--c:#111;--l:#2A2A2A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--b);color:var(--w);font:300 15px/1.6 Barlow,sans-serif}
+h1,h2,.logo,.pr{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--b);border-bottom:1px solid var(--l)}
+nav div{display:flex;gap:20px;align-items:center}
+.logo{font-size:22px}.logo b{color:var(--o);font-weight:400}
+nav a,.btn,.chip,th{font:600 13px 'Barlow Condensed',sans-serif;letter-spacing:1.5px}
+nav a.on,nav a:hover{color:var(--o)}
+.btn{background:var(--o);color:var(--b);border:0;padding:12px 22px;cursor:pointer;display:inline-block}
+.btn:hover{background:var(--w)}
+.btn.g{background:0;border:1px solid var(--l);color:var(--w)}
+.btn.g:hover{border-color:var(--o);color:var(--o)}
+section{padding:56px 5%}
+h1{font-size:clamp(56px,9vw,120px);line-height:.95}
+h2{font-size:clamp(34px,5vw,56px);line-height:1;margin-bottom:20px}
+.s{color:var(--a);max-width:480px}
+.hero{padding:90px 5% 64px;border-bottom:1px solid var(--l)}
+.hero em{color:var(--o);font-style:normal}
+.hero .s{margin:18px 0 26px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--l)}
+.fit div{background:var(--b);padding:22px 5%}
+.fit b{display:block;font:600 17px 'Barlow Condensed',sans-serif;color:var(--o)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select{background:var(--c);border:1px solid var(--l);color:var(--w);padding:11px 14px;font:inherit;min-width:0}
+.bar input{flex:1;min-width:180px}
+.chip{background:0;border:1px solid var(--l);color:var(--a);padding:8px 14px;cursor:pointer}
+.chip.on{background:var(--o);border-color:var(--o);color:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--l);margin-top:14px}
+.card{background:var(--b);padding:16px;cursor:pointer;text-align:left;color:inherit;border:0;font:inherit}
+.card:hover{background:var(--c)}
+.ph{aspect-ratio:4/5;background:var(--c);display:flex;align-items:center;justify-content:center;color:#555;font-size:12px;text-align:center;padding:12px;margin-bottom:12px;position:relative}
+.tag{position:absolute;top:8px;left:8px;background:var(--o);color:var(--b);padding:2px 8px;font:700 11px 'Barlow Condensed',sans-serif}
+.pr{font-size:22px;color:var(--o)}
+.m{color:var(--a);font-size:12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:90;overflow:auto;padding:4vh 4vw}
+.ov.on{display:block}
+.box{background:var(--b);border:1px solid var(--l);max-width:860px;margin:auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative}
+.x{position:absolute;right:12px;top:6px;background:0;border:0;color:var(--w);font-size:28px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--l)}
+#d{position:fixed;top:0;right:-420px;width:min(400px,100%);height:100%;background:var(--b);border-left:1px solid var(--l);z-index:95;padding:22px;transition:right .25s;overflow:auto}
+#d.on{right:0}
+#d p{margin-bottom:8px}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--l)}
+.help>div,.help form{background:var(--b);padding:24px;display:flex;flex-direction:column;gap:10px}
+.vid{width:100%;max-width:880px;aspect-ratio:16/9;border:0}
+footer{padding:32px 5%;border-top:1px solid var(--l);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--a);font-size:12px}
+footer div{display:flex;gap:16px}
+@media(max-width:700px){.box{grid-template-columns:1fr}nav div{gap:12px}.logo{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav><a class="logo" href="index.html">HOUSE OF <b>PETROL</b>HEADS</a><div><a class="on" href="index.html">Store</a><a href="stories.html">Stories</a><a href="#help">Orders and help</a><a href="#" id="cb">Cart (0)</a></div></nav>
+<header class="hero"><h1>Dressed heavy.<br><em>Born free.</em></h1><p class="s">Heavyweight basics cut for the saddle. Sized by measurements, not guesswork.</p><div class="row"><a class="btn" href="#shop">Shop the store</a><button class="btn g" id="fb">Find my size</button></div></header>
+<div class="fit"><div><b>Longer back hem</b>Stays covered when you lean forward on the bike.</div><div><b>Room at thigh and knee</b>Cut for sitting on a bike, not standing in a shop.</div><div><b>Measured sizing</b>Garment measurements on every product page.</div></div>
+<section id="shop"><h2>Store</h2>
+<div class="bar"><input id="q" type="search" placeholder="Search tee, hoodie, cargo" aria-label="Search"><select id="ft" aria-label="Fit"><option value="">All fits</option><option>Slim</option><option>Regular</option><option>Relaxed</option></select><select id="so" aria-label="Sort"><option value="">Featured</option><option value="a">Price, low to high</option><option value="d">Price, high to low</option></select></div>
+<div class="row" id="ch"></div><div class="grid" id="g"></div></section>
+<section id="help"><h2>Orders and help</h2><div class="help">
+<form id="tf"><b>Track your order</b><input required placeholder="Order ID"><input required placeholder="Phone number"><button class="btn">Track order</button><p class="m" id="to"></p></form>
+<form id="rf"><b>Return or exchange</b><input required placeholder="Order ID"><select><option>Too small</option><option>Too large</option><option>Fit felt off (tell us where)</option><option>Defect or wrong item</option><option>Changed my mind</option></select><select><option>Exchange for another size</option><option>Refund</option><option>Store credit</option></select><button class="btn">Start request</button><p class="m" id="ro"></p></form>
+<div><b>Talk to us</b><p class="m">Fit questions, delivery, anything else. WhatsApp is the fastest.</p><a class="btn" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">Message on WhatsApp</a><p class="m">Email: hello@houseofpetrolheads.com<br>Hours and reply time: set before launch.</p></div></div></section>
+<footer><span>© 2026 House of Petrolheads, Bangalore</span><div><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Privacy</a><a href="#">Terms</a></div></footer>
+<div class="ov" id="m"></div><aside id="d"></aside>
 <script>
-/* ============================================================
-   ✏️  HOP CONTENT CONFIG — EDIT THIS SECTION ONLY
-   ============================================================
-
-   PRODUCTS
-   --------
-   Each product needs:
-     name        → product title
-     cat         → category label shown above name
-     desc        → short description
-     price       → e.g. "₹799" — use "Coming Soon" for unreleased
-     flag        → "New" | "Hot" | "Coming Soon" | "" (blank = no flag)
-     image       → URL to product photo, or "" for placeholder
-                   Upload photo to GitHub repo → use "./images/filename.jpg"
-                   Or paste any public image URL directly
-     buyLink     → URL for buy button (Razorpay, Instamojo, WhatsApp, etc.)
-                   Use "" for Coming Soon products
-     collection  → "garage" or "trending"
-
-   BLOGS
-   -----
-   Each post needs:
-     tag         → category label e.g. "Build Diary"
-     title       → post title
-     excerpt     → 1-2 line description
-     date        → e.g. "Jun 2026"
-     link        → URL to full post, or "#" if not published yet
-     linkLabel   → "Read →" | "Join →" | "Coming Soon →"
-
-   ============================================================ */
-
-const HOP_PRODUCTS = [
-
-  // ── GARAGE COLLECTION ────────────────────────────────────
-  {
-    collection: "garage",
-    name: "Cafeptor Tee",
-    cat: "Apparel · Unisex",
-    desc: "Matte black. Orange Cafeptor graphic. 240gsm premium cotton. The original.",
-    price: "₹799",
-    flag: "New",
-    image: "",                // ← paste image URL here when ready
-    buyLink: ""               // ← paste payment/WhatsApp link here
-  },
-  {
-    collection: "garage",
-    name: "Garage Hoodie",
-    cat: "Apparel · Unisex",
-    desc: "Heavyweight fleece. Built for late-night garage sessions and early-morning rides.",
-    price: "₹1,499",
-    flag: "New",
-    image: "",
-    buyLink: ""
-  },
-  {
-    collection: "garage",
-    name: "Sticker Pack",
-    cat: "Accessories",
-    desc: "6 premium vinyl stickers. Helmet, tank, toolbox — stick your identity everywhere.",
-    price: "₹299",
-    flag: "New",
-    image: "",
-    buyLink: ""
-  },
-  {
-    collection: "garage",
-    name: "Petrolhead Jacket",
-    cat: "Apparel",
-    desc: "HOP branded riding jacket. CE rated. Because safety doesn't have to look boring.",
-    price: "Coming Soon",
-    flag: "Coming Soon",
-    image: "",
-    buyLink: ""
-  },
-
-  // ── TRENDING COLLECTION ───────────────────────────────────
-  {
-    collection: "trending",
-    name: "HOP Oversized Tee",
-    cat: "Oversized · Unisex",
-    desc: "Dropped shoulders, boxy fit. Subtle HOP tag. Clean enough for anywhere.",
-    price: "₹699",
-    flag: "Hot",
-    image: "",
-    buyLink: ""
-  },
-  {
-    collection: "trending",
-    name: "Wide Leg Cargo",
-    cat: "Bottom · Unisex",
-    desc: "Korean-cut cargo pants. 6 pockets. HOP patch on the side. Street-ready.",
-    price: "₹1,299",
-    flag: "New",
-    image: "",
-    buyLink: ""
-  },
-  {
-    collection: "trending",
-    name: "HOP Street Shirt",
-    cat: "Top · Unisex",
-    desc: "Relaxed fit. Minimal HOP logo on chest. Looks as good open over a tee as buttoned up.",
-    price: "Coming Soon",
-    flag: "Coming Soon",
-    image: "",
-    buyLink: ""
-  },
-  {
-    collection: "trending",
-    name: "HOP Korean Pants",
-    cat: "Bottom · Unisex",
-    desc: "Tapered, pleated trousers. Slim at the ankle. Your logo, your cut, your brand.",
-    price: "Coming Soon",
-    flag: "Coming Soon",
-    image: "",
-    buyLink: ""
-  }
-
-];
-
-const HOP_BLOGS = [
-  {
-    tag: "Buying Guide",
-    title: "Things Nobody Tells You Before Buying a Harley Sportster",
-    excerpt: "The maintenance costs, the community, the feeling — everything I wish I knew before signing the papers.",
-    date: "May 2026",
-    link: "#",                // ← paste blog post URL when published
-    linkLabel: "Read →"
-  },
-  {
-    tag: "Build Diary",
-    title: "How I Built the Cafeptor — GT650 Café Racer on a Budget",
-    excerpt: "Clip-ons, tyres, exhaust, suspension — the complete story of turning a stock GT650 into something special.",
-    date: "Apr 2026",
-    link: "#",
-    linkLabel: "Read →"
-  },
-  {
-    tag: "Road Trip",
-    title: "Bangalore to Coorg on the Harley — A Friday Evening Start",
-    excerpt: "266km, ghats, coffee estates and zero traffic if you leave before 6pm. Here's the full route guide.",
-    date: "Mar 2026",
-    link: "#",
-    linkLabel: "Read →"
-  },
-  {
-    tag: "Comparison",
-    title: "GT650 vs Duke 390 — Which One Should You Actually Buy?",
-    excerpt: "Both owned, both ridden daily. An honest comparison from someone who's lived with both bikes.",
-    date: "Feb 2026",
-    link: "#",
-    linkLabel: "Read →"
-  },
-  {
-    tag: "Community",
-    title: "Join the HOP Forum — Share Builds, Find Riding Groups",
-    excerpt: "The community is growing. Post your build, find weekend rides, share parts — all in one place.",
-    date: "Coming Soon",
-    link: "#",
-    linkLabel: "Join →"
-  },
-  {
-    tag: "DIY",
-    title: "Thar Suspension Mods You Can Do Yourself — ₹15,000 Total",
-    excerpt: "Lift kit, skid plate, shock upgrade — everything we did with tools you can actually borrow from a garage.",
-    date: "Jan 2026",
-    link: "#",
-    linkLabel: "Read →"
-  }
-];
-
-/* ============================================================
-   ⚙️  RENDER ENGINE — DO NOT EDIT BELOW THIS LINE
-   ============================================================ */
-
-function flagClass(f){
-  if(f==='New') return 'flag-new';
-  if(f==='Hot') return 'flag-hot';
-  if(f==='Coming Soon') return 'flag-soon';
-  return '';
-}
-
-function productCard(p){
-  const isSoon = p.price==='Coming Soon';
-  const imgHTML = p.image
-    ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;display:block;">`
-    : `<div class="prod-icon">👕</div><div class="prod-ph">Photo coming soon</div>`;
-  const flagHTML = p.flag ? `<div class="prod-flag ${flagClass(p.flag)}">${p.flag}</div>` : '';
-  const priceHTML = isSoon
-    ? `<div class="prod-price soon">Coming Soon</div>`
-    : `<div class="prod-price">${p.price}</div>`;
-  const btnHTML = isSoon
-    ? `<button class="prod-btn notify">Notify Me</button>`
-    : p.buyLink
-      ? `<a href="${p.buyLink}" target="_blank" class="prod-btn buy" style="text-decoration:none">Buy Now</a>`
-      : `<button class="prod-btn buy">Add to Cart</button>`;
-  return `
-    <div class="prod-card">
-      <div class="prod-img"><div class="prod-img-inner">${imgHTML}</div>${flagHTML}</div>
-      <div class="prod-body">
-        <div class="prod-cat">${p.cat}</div>
-        <div class="prod-name">${p.name}</div>
-        <div class="prod-desc">${p.desc}</div>
-        <div class="prod-foot">${priceHTML}${btnHTML}</div>
-      </div>
-    </div>`;
-}
-
-function blogCard(b){
-  return `
-    <div class="blog-card">
-      <div class="blog-tag">${b.tag}</div>
-      <div class="blog-title">${b.title}</div>
-      <div class="blog-excerpt">${b.excerpt}</div>
-      <div class="blog-meta"><span>${b.date}</span><a href="${b.link}" class="blog-read">${b.linkLabel}</a></div>
-    </div>`;
-}
-
-function renderShop(){
-  ['garage','trending'].forEach(coll=>{
-    const items = HOP_PRODUCTS.filter(p=>p.collection===coll);
-    document.getElementById(coll+'-grid').innerHTML = items.map(productCard).join('');
-    document.getElementById(coll+'-desc-text').innerHTML =
-      `<strong>${coll==='garage'?'GARAGE Collection':'TRENDING Collection'}</strong> — ${
-        coll==='garage'
-          ? 'Designed for riders. Built for the road. Every piece inspired by real builds.'
-          : 'Gen Z street style. Korean fits. HOP logo. Wear it anywhere.'}`;
-    document.getElementById(coll+'-count').textContent = items.length+' Products';
-  });
-}
-
-function renderBlog(){
-  document.getElementById('blog-grid').innerHTML = HOP_BLOGS.map(blogCard).join('');
-}
-
-renderShop();
-renderBlog();
-
-// Cursor
-const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx-5+'px';cur.style.top=my-5+'px';});
-setInterval(()=>{rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx-16+'px';ring.style.top=ry-16+'px';},16);
-document.querySelectorAll('a,button,.prod-card,.guide-card,.trip-card,.blog-card,.vid-item,.bike-tab,.coll-tab').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';ring.style.transform='scale(1.6)';ring.style.opacity='1';});
-  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';ring.style.transform='scale(1)';ring.style.opacity='.4';});
-});
-
-// Nav
-window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);});
-
-// Collections
-function showColl(id,el){
-  document.querySelectorAll('.coll-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.coll-panel').forEach(p=>p.classList.remove('active'));
-  el.classList.add('active');
-  document.getElementById('coll-'+id).classList.add('active');
-}
-
-// Bike tabs
-function showBike(id,el){
-  document.querySelectorAll('.bike-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.bike-panel').forEach(p=>p.classList.remove('active'));
-  el.classList.add('active');
-  document.getElementById('bike-'+id).classList.add('active');
-}
-
-// Scroll animations
-const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.08});
-document.querySelectorAll('.fu,.fi').forEach(el=>obs.observe(el));
-
-// Count up
-function countUp(el,target){let n=0;const step=target/50;const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t);}el.textContent=Math.floor(n)+'+';},20);}
-const statsObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(el=>countUp(el,parseInt(el.dataset.count)));statsObs.unobserve(e.target);}});},{threshold:.5});
-const hs=document.querySelector('.hero-corner');if(hs)statsObs.observe(hs);
-
-// Notify button
-document.querySelector('.notify-submit').addEventListener('click',function(){
-  const inp=document.querySelector('.notify-input');
-  if(inp.value&&inp.value.includes('@')){
-    this.textContent='Noted! ✓';this.style.background='#16a34a';this.style.color='#fff';
-    inp.value='';inp.placeholder='You\'re on the list!';
-    setTimeout(()=>{this.textContent='Notify Me';this.style.background='';this.style.color='';},3000);
-  } else {inp.style.borderColor='#FF5C00';setTimeout(()=>{inp.style.borderColor='';},2000);}
-});
-
-// Mobile nav
-document.getElementById('ham').addEventListener('click',()=>{
-  const nl=document.querySelector('.nav-links');
-  const na=document.querySelector('.nav-actions');
-  if(nl.style.display==='flex'){nl.style.display='none';na.style.display='none';}
-  else{nl.style.display='flex';nl.style.flexDirection='column';nl.style.position='fixed';nl.style.top='53px';nl.style.left='0';nl.style.right='0';nl.style.background='rgba(8,8,8,.98)';nl.style.padding='24px';nl.style.gap='16px';nl.style.borderBottom='1px solid var(--bdr)';na.style.display='none';}
-});
-</script>
-</body>
-</html>
+const P=[
+{id:1,n:"Cafeptor tee",k:"Tops",c:"Garage",f:"Regular",p:799,s:["S","M","L","XL"],d:"Matte black, orange Cafeptor graphic, 240gsm cotton.",t:"New"},
+{id:2,n:"Garage hoodie",k:"Tops",c:"Garage",f:"Relaxed",p:1499,s:["S","M","L","XL"],d:"Heavyweight fleece for late-night garage sessions and early rides.",t:"New"},
+{id:3,n:"Riding fit jeans",k:"Bottoms",c:"Garage",f:"Slim",p:0,s:[],d:"Higher back rise and room at the knee.",t:"Soon"},
+{id:4,n:"HOP oversized tee",k:"Tops",c:"Street",f:"Relaxed",p:699,s:["S","M","L","XL"],d:"Dropped shoulders, boxy fit, small HOP tag.",t:"Hot"},
+{id:5,n:"Wide leg cargo",k:"Bottoms",c:"Street",f:"Relaxed",p:1299,s:["28","30","32","34"],d:"Six pockets, HOP patch on the side.",t:"New"},
+{id:6,n:"Sticker pack",k:"Accessories",c:"Garage",f:"",p:299,s:[],d:"Six vinyl stickers for helmet, tank and toolbox.",t:""}];
+const $=i=>document.getElementById(i),rs=n=>'₹'+n.toLocaleString('en-IN');
+let cat='All',cart=[],cur,sel='';
+function R(){const q=$('q').value.toLowerCase(),f=$('ft').value,so=$('so').value;
+let a=P.filter(x=>(cat=='All'||x.k==cat)&&(!f||x.f==f)&&(x.n+x.d+x.c).toLowerCase().includes(q));
+if(so=='a')a.sort((x,y)=>x.p-y.p);if(so=='d')a.sort((x,y)=>y.p-x.p);
+$('g').innerHTML=a.map(x=>`<button class="card" onclick="O(${x.id})"><div class="ph">${x.t?`<span class="tag">${x.t}</span>`:''}Photo</div><div>${x.n}</div><div class="m">${x.c}${x.f?', '+x.f+' fit':''}</div><div class="pr">${x.p?rs(x.p):'Coming soon'}</div></button>`).join('')||'<p class="m" style="background:var(--b);padding:24px">No match. Clear the filters or try tee, hoodie or cargo.</p>'}
+$('ch').innerHTML=['All','Tops','Bottoms','Accessories'].map(c=>`<button class="chip${c=='All'?' on':''}" onclick="cat='${c}';document.querySelectorAll('#ch .chip').forEach(b=>b.classList.toggle('on',b.textContent=='${c}'));R()">${c}</button>`).join('');
+['q','ft','so'].forEach(i=>$(i).oninput=R);
+function O(id){cur=P.find(x=>x.id==id);sel='';const x=cur;
+const sz=x.s.length?`<p class="m" style="margin-top:14px">Size</p><div class="row" id="sz">${x.s.map(s=>`<button class="chip" onclick="sel='${s}';document.querySelectorAll('#sz .chip').forEach(b=>b.classList.toggle('on',b.textContent=='${s}'))">${s}</button>`).join('')}</div>`:'';
+const tb=x.k=='Tops'?`<p class="m" style="margin-top:14px">Not sure? Height (cm) and weight (kg)</p><div class="row"><input id="hh" type="number" placeholder="Height" style="width:90px"><input id="ww" type="number" placeholder="Weight" style="width:90px"><button class="btn g" onclick="fs()">Suggest size</button></div><p id="fo" class="m"></p><table><tr><th>Size</th><th>Chest (cm)</th><th>Length (cm)</th></tr><tr><td>S</td><td>98</td><td>68</td></tr><tr><td>M</td><td>104</td><td>70</td></tr><tr><td>L</td><td>110</td><td>72</td></tr><tr><td>XL</td><td>116</td><td>74</td></tr></table><p class="m">Sample measurements. Replace with tech pack values.</p>`:(x.s.length?'<p class="m">Waist and rise measurements go here.</p>':'');
+$('m').innerHTML=`<div class="box"><button class="x" onclick="C()" aria-label="Close">×</button><div class="ph" style="margin:0">Photos: on-body with model height and size, flat lay, fabric close-up</div><div><h2>${x.n}</h2><div class="pr">${x.p?rs(x.p):'Coming soon'}</div><p class="s">${x.d}</p>${sz}${tb}
+<div class="row" style="margin-top:12px"><input id="pin" placeholder="Pincode" maxlength="6" style="width:110px"><button class="btn g" onclick="$('po').textContent=/^\\d{6}$/.test($('pin').value)?'Delivery in 3 to 5 days (sample estimate).':'Enter a 6-digit pincode.'">Check delivery</button></div><p id="po" class="m"></p>
+<p class="m">Size exchanges are accepted within the return window. See the returns policy.</p>
+<div class="row" style="margin-top:14px">${x.p?'<button class="btn" onclick="A()">Add to cart</button>':'<button class="btn" onclick="C()">Notify me (connect a form)</button>'}<a class="btn g" href="https://wa.me/91XXXXXXXXXX?text=${encodeURIComponent('Fit question: '+x.n)}" target="_blank" rel="noopener">Ask about fit</a></div><p id="ao" class="m"></p></div></div>`;$('m').classList.add('on')}
+function fs(){const h=+$('hh').value,w=+$('ww').value;if(!h||!w){$('fo').textContent='Enter height and weight.';return}let i=w<62?0:w<74?1:w<86?2:3;if(h>182)i=Math.min(3,i+1);$('fo').textContent='Suggested size: '+['S','M','L','XL'][i]+' (rough guide until real fit data is in).'}
+function C(){$('m').classList.remove('on')}
+function A(){if(cur.s.length&&!sel){$('ao').textContent='Pick a size first.';return}cart.push({n:cur.n,s:sel,p:cur.p});U();C();$('d').classList.add('on')}
+function U(){$('cb').textContent='Cart ('+cart.length+')';const t=cart.reduce((a,b)=>a+b.p,0),th=1499;
+$('d').innerHTML=`<button class="x" onclick="$('d').classList.remove('on')" aria-label="Close">×</button><h2>Cart</h2>`+(cart.map((c,i)=>`<p>${c.n}${c.s?', '+c.s:''}, ${rs(c.p)} <button class="chip" onclick="cart.splice(${i},1);U()">Remove</button></p>`).join('')||'<p class="m">Your cart is empty.</p>')+`<p class="pr" style="margin-top:16px">Total ${rs(t)}</p><p class="m">${t>=th?'Free shipping unlocked.':'Add '+rs(th-t)+' more for free shipping (sample threshold).'}</p><button class="btn" style="margin-top:12px" onclick="this.nextElementSibling.textContent='Checkout connects to Shopify or Razorpay at launch.'">Checkout</button><p class="m"></p>`}
+$('cb').onclick=e=>{e.preventDefault();$('d').classList.add('on')};
+$('fb').onclick=()=>O(1);$('m').onclick=e=>{if(e.target.id=='m')C()};
+$('tf').onsubmit=e=>{e.preventDefault();$('to').textContent='Live tracking connects to your courier and store at launch. For now, message us on WhatsApp.'};
+$('rf').onsubmit=e=>{e.preventDefault();$('ro').textContent='Demo only. At launch this books the pickup or exchange and logs the reason by size.'};
+R();U();
+</script></body></html>
